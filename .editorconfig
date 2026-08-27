@@ -5,6 +5,8 @@ root = true
 end_of_line = lf
 charset = utf-8
 insert_final_newline = true
+indent_size = 2
+tab_width = 2
 
 [*.{ts,js,cts,cjs,mts,mjs,vue}]
 indent_size = 2
