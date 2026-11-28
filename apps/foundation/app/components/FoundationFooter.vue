@@ -43,6 +43,12 @@ import { FOOTER, SOCIAL_LINKS } from '~~/content/settings'
         {{ link.label }}
       </NuxtLink>
       <p>© {{ new Date().getFullYear() }} Fundacja Zerya</p>
+      <p>
+        Zrobione przez
+        <NuxtLink :to="FOOTER.builtBy.to" target="_blank" class="transition-colors hover:text-zerya-400">
+          {{ FOOTER.builtBy.label }}
+        </NuxtLink>
+      </p>
     </div>
   </UFooter>
 </template>

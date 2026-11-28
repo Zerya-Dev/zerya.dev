@@ -44,6 +44,8 @@ export const FOOTER = {
     { label: 'Standardy ochrony małoletnich', to: '/dokumenty#standardy-ochrony-maloletnich' },
     { label: 'Polityka prywatności', to: '/dokumenty#polityka-prywatnosci' },
   ] satisfies Link[],
+  // Linked by name so search engines tie the anchor text to zerya.dev
+  builtBy: { label: 'Zerya', to: 'https://zerya.dev' } satisfies Link,
   cityLinks: {
     logo: { href: 'https://www.krakow.pl/', src: '/img/content/partners/krakow.svg', alt: 'Kraków.pl — Miejska Platforma Internetowa Magiczny Kraków' },
     links: [
