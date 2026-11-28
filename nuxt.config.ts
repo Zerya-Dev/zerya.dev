@@ -89,6 +89,7 @@ export default defineNuxtConfig({
       type: 'Organization',
       name: 'Zerya',
       url: SITE_URL,
+      logo: `${SITE_URL}/img/logo.jpg`,
       email: CONTACT_EMAIL,
       founder: [
         { '@type': 'Person', 'name': 'Wiktor Popiołek', 'alternateName': 'wikipop' },
