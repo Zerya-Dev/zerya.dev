@@ -32,7 +32,7 @@ import { FOOTER, SOCIAL_LINKS } from '~~/content/settings'
       </UContainer>
     </template>
 
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-col gap-1 items-center">
       <p>{{ FOOTER.organization }}</p>
       <address class="not-italic">
         {{ FOOTER.address }}
