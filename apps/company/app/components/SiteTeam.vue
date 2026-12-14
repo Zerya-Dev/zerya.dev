@@ -66,7 +66,7 @@ const tiers: Tier[] = [
     people: [
       { name: 'Danylo „Dannov” Seleznov', email: 'danylo.seleznov@zerya.dev', links: [{ label: 'GitHub', to: 'https://github.com/Dannov', icon: icons.github }, { label: 'LinkedIn', to: 'https://pl.linkedin.com/in/danylo-seleznov-988622419', icon: icons.linkedin }] },
       { name: 'Kacper Oberwan', email: 'kacper.oberwan@zerya.dev', links: [{ label: 'GitHub', to: 'https://github.com/P0m1d00r', icon: icons.github }] },
-      { name: 'Ola „Japko” Jabłonowska', email: 'ola.japko@zerya.dev', links: [{ label: 'LinkedIn', to: 'https://www.linkedin.com/in/aleksandra-jab%C5%82o%C5%84ska-a91ab72aa', icon: icons.linkedin }] },
+      { name: 'Ola „Japko” Jabłońska', email: 'ola.japko@zerya.dev', links: [{ label: 'LinkedIn', to: 'https://www.linkedin.com/in/aleksandra-jab%C5%82o%C5%84ska-a91ab72aa', icon: icons.linkedin }] },
       { name: 'Barmalei', links: [{ label: 'GitHub', to: 'https://github.com/YeliseiBarmalei', icon: icons.github }, { label: 'itch.io', to: 'https://artelqq.itch.io/', icon: icons.web }] },
     ],
   },

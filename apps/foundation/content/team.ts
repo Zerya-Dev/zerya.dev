@@ -52,7 +52,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
 export const SUPPORTING_TEAM_MEMBERS: TeamMember[] = [
   { name: 'Kacper Oberwan', role: 'Fotografia i video' },
   {
-    name: 'Dannylov Seleznov',
+    name: 'Danylo Seleznov',
     role: 'Marketing i programowanie',
     socials: {
       linkedin: 'https://linkedin.com/in/danylo-seleznov-988622419',
