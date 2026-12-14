@@ -46,3 +46,9 @@ jobs:
 
       - name: Build
         run: vpr build
+
+      - name: Install Playwright browsers
+        run: vp exec --filter @zerya/company -- playwright install --with-deps chromium
+
+      - name: E2E
+        run: vpr @zerya/company#test:e2e
