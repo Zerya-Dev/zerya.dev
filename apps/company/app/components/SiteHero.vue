@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// The hero is pinned for a while. As the reader scrolls, the headline goes, the problem dissolves,
-// and the aurora closes down to a single line of light: the line every later section opens from.
 const contactDialog = useContactDialog()
 
 function openContact() {
@@ -15,18 +13,17 @@ const visible = useElementVisibility(hero)
 const POSTER = '/img/aurora-poster.webp'
 
 const LAND = '/img/land/aurora-land'
-// The land in three planes; the nearer a plane, the further it travels as the hero scrolls
+// Parallax: nearer planes travel further as the hero scrolls
 const LAYERS = [
   { name: 'far', depth: 0.2 },
   { name: 'mid', depth: 0.45 },
   { name: 'near', depth: 1.1 },
 ]
 
-// The intro waits for its pictures: a poster still loading paints in strips from the top. Once the sky
-// and the land have decoded, the sky comes first, then the headline line by line, then everything else.
-// Shared with the axis, which arrives last.
+// The intro waits until the poster and land have decoded; a poster still loading paints in strips.
+// Also read by SiteAxis, SiteDesktopHint and SiteProjects.
 const ready = useState('hero-ready', () => false)
-// Without scripts nothing would ever say the pictures are in
+// Without JS `ready` never flips, so show everything
 useHead({
   noscript: [{ innerHTML: '<style>.hero-sky video,.site-axis {opacity:1!important} .intro-line,.intro-fade,.hero-land,.dissolve {animation-play-state:running!important} .hero-loader {display:none}</style>' }],
 })
@@ -40,7 +37,6 @@ onMounted(() => {
     .finally(() => ready.value = true)
 })
 
-// The loop only plays while the hero is on screen
 watchEffect(() => {
   if (!video.value)
     return
@@ -77,9 +73,8 @@ const links = [
           <source src="/video/aurora-loop-av1.mp4" type="video/mp4; codecs=av01.0.08M.08">
           <source src="/video/aurora-loop.mp4" type="video/mp4">
         </video>
-        <!-- A soft shade behind the centred text, where the aurora is brightest -->
+        <!-- Shades the brightest part of the aurora behind the text -->
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_42%,rgb(10_10_10/0.45),transparent)]" />
-        <!-- The horizon in the aurora loop's own dark, its edge printed: starved of ink below, spattered above -->
         <div class="absolute bottom-0 left-0 aspect-video w-[260%] max-w-none -translate-x-[55%] translate-y-[8%] md:w-full md:translate-x-0 md:translate-y-[14%]">
           <img
             v-for="(layer, i) in LAYERS"
@@ -96,11 +91,11 @@ const links = [
           >
         </div>
       </div>
-      <!-- Only while the pictures are still on their way: the logo's spark turning, shown if the wait is long enough to notice -->
+      <!-- Shown only if loading the pictures takes long enough to notice -->
       <svg class="hero-loader pointer-events-none absolute top-1/2 left-1/2 size-5 -translate-1/2 text-paper" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <path d="M8 0 9.3 6.7 16 8 9.3 9.3 8 16 6.7 9.3 0 8 6.7 6.7Z" />
       </svg>
-      <!-- What is left of the aurora once it has closed, and the projects heading waiting under it -->
+      <!-- The closed aurora's line and a copy of the projects heading, aligned with the real one in SiteProjects for the hand-off -->
       <div class="hero-line absolute inset-x-0 top-1/2 h-px bg-linear-to-r from-transparent via-aurora to-transparent" aria-hidden="true" />
       <div class="hero-next absolute inset-x-0 top-[calc(50%+48px)] mx-auto w-full max-w-[1328px] px-6 md:px-16">
         <p class="text-xs font-medium text-paper/55">
@@ -125,7 +120,6 @@ const links = [
           </nav>
         </header>
 
-        <!-- Centred like the opening page of a novel: a first line, the title, and the spark from the logo as the break before the story -->
         <div class="mx-auto flex w-full max-w-[1328px] flex-1 flex-col items-center justify-center px-6 pb-[18svh] text-center md:px-16 md:pb-[14svh]">
           <p class="intro-fade text-base/6 text-(--color-dimmed) [--d:500ms] md:text-lg/7">
             Software to nie cel.
@@ -165,7 +159,7 @@ const links = [
   initial-value: 1;
 }
 
-/* Halftone word: the dots shrink as the reader scrolls, so the problem literally disappears */
+/* Halftone dots shrink as the hero scrolls */
 .dissolve {
   --fade: clamp(0, var(--p) * 4, 1);
   --dot: calc(0.1 + 0.62 * var(--ink) * (1 - var(--fade)));
@@ -195,7 +189,6 @@ const links = [
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The headline leaves first */
   .hero-near {
     --out: clamp(0, (var(--p) - 0.12) / 0.3, 1);
 
@@ -203,7 +196,7 @@ const links = [
     translate: 0 calc(var(--out) * -6svh);
   }
 
-  /* Then the aurora closes towards the middle of the screen, leaving two pixels of light */
+  /* Closes to a 2px line at the vertical centre */
   .hero-sky {
     --close: clamp(0, (var(--p) - 0.25) / 0.55, 1);
 
@@ -214,7 +207,6 @@ const links = [
     transform: translateY(calc(clamp(0, var(--p) / 0.4, 1) * var(--depth) * 30svh));
   }
 
-  /* The line takes over from the last of the aurora */
   .hero-line {
     opacity: clamp(0, (var(--p) - 0.7) / 0.15, 1);
   }
@@ -243,7 +235,7 @@ const links = [
     animation: ink-in 2400ms var(--ease-out-expo) 1700ms both;
   }
 
-  /* Everything holds on its first frame until the pictures are in; the delays count from there */
+  /* Held on the first frame until `is-ready`, so the delays count from there */
   section:not(.is-ready) :is(.intro-line, .intro-fade, .hero-land, .dissolve) {
     animation-play-state: paused;
   }
@@ -260,7 +252,6 @@ section:not(.is-ready) .hero-loader {
     loader-spin 1600ms linear infinite;
 }
 
-/* Without scroll animation the hero is a plain screen */
 @media (prefers-reduced-motion: reduce) {
   section {
     height: 100svh;

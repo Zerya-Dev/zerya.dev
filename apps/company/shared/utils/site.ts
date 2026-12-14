@@ -12,7 +12,6 @@ export const PROJECT_LINKS = {
   foundation: { name: 'Zerya Foundation', to: 'https://foundation.zerya.dev/', domain: 'foundation.zerya.dev' },
 }
 
-// Where to find us, shared by the footer and the phone menu
 export const CONTACT_LINKS = [
   { label: CONTACT_EMAIL, to: `mailto:${CONTACT_EMAIL}` },
   { label: 'GitHub', to: SOCIAL_LINKS.github, target: '_blank' },

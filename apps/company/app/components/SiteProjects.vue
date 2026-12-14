@@ -2,9 +2,6 @@
 /* eslint-disable @nustack/vueuse/prefer-use-timers, @nustack/vueuse/prefer-usewindow-size -- the frame loop reads layout synchronously and owns its timers */
 import type { Sky, SkyConstellation, SkyFrame } from '~/lib/riso-sky'
 
-// Our own products and commissioned work, charted on the night sky. The line of light the hero closed
-// into becomes the horizon, the stars come out above it, and the camera turns from one constellation
-// to the next as its case passes: each project a constellation of the parts it is built from.
 const contactDialog = useContactDialog()
 
 function openContact() {
@@ -45,7 +42,6 @@ const cases: Case[] = [
   },
 ]
 
-// Commissioned work, as opposed to the products above which are our own
 const services = [
   {
     title: 'Procesy, które wyrosły z gotowca',
@@ -61,8 +57,7 @@ const services = [
   },
 ]
 
-// One constellation per case, then one not charted yet for whoever writes to us next.
-// Each is laid out like the system it stands for; the main star is the product itself.
+// One constellation per case, in the same order, then an uncharted one for the services block
 const constellations: SkyConstellation[] = [
   {
     name: 'MOTOQ',
@@ -109,7 +104,7 @@ const constellations: SkyConstellation[] = [
   },
 ]
 
-// Where the camera rests: the horizon, then each constellation in turn
+// Camera poses: the horizon, then each constellation
 const poses = [
   { az: 172, alt: 0, fov: 70, focus: 0 },
   ...constellations.map(c => ({ az: c.az, alt: c.alt, fov: 50, focus: 1 })),
@@ -121,7 +116,6 @@ const PINNED = '(min-width: 768px) and (min-height: 720px)'
 const section = useTemplateRef('section')
 const canvas = useTemplateRef('canvas')
 const overlay = useTemplateRef('overlay')
-// Each case and the commissioned work hold the camera on their constellation while they are on screen
 const caseEls = useTemplateRef<HTMLElement[]>('caseEls')
 const servicesEl = useTemplateRef('servicesEl')
 const reducedMotion = usePreferredReducedMotion()
@@ -158,7 +152,6 @@ function target(): SkyFrame {
   const vh = window.innerHeight
   const scrolled = -(section.value?.getBoundingClientRect().top ?? 0)
   const locks = constellations.map(() => 0)
-  // The stars rise from the horizon over the first screen
   const reveal = clamp((scrolled - 0.1 * vh) / (0.8 * vh))
   let k = holds.findIndex(([, end]) => scrolled <= end)
   if (k < 0)
@@ -244,7 +237,6 @@ async function load() {
   shoot()
 }
 
-// Now and then a meteor crosses whatever part of the sky is on screen, once the stars are out
 let shooting = 0
 function shoot() {
   shooting = window.setTimeout(() => {
@@ -288,25 +280,22 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- With motion the section slides under the end of the hero, so the sky takes over from its line of light -->
   <section id="projekty" ref="section" data-scene class="projects relative z-10">
     <!-- Pinned inside a layer the size of the section, so the sky can never stick out past its end -->
     <div class="projects-sky absolute inset-0 bg-night" aria-hidden="true">
       <div class="sticky top-0 h-svh overflow-hidden">
         <div class="projects-sky-clip absolute inset-0">
           <canvas ref="canvas" class="size-full" />
-          <!-- The sky stays dark behind the whole text column, and a little quieter behind the charts too -->
           <div class="projects-shade absolute inset-0 hidden md:block" />
-          <!-- Labels and readouts are set in plain type over the print, never screened -->
+          <!-- Unscreened labels, see riso-sky.ts -->
           <canvas ref="overlay" class="absolute inset-0 size-full" />
         </div>
-        <!-- What is left of the sky once it has closed, and the line the team's gate opens from -->
         <div class="projects-line absolute inset-x-0 top-1/2 h-px bg-linear-to-r from-transparent via-paper to-transparent" />
       </div>
     </div>
 
     <div class="projects-content relative mx-auto w-full max-w-[1328px] px-6 pb-32 md:px-16 md:pb-48">
-      <!-- With motion it sits exactly where the hero left its copy of the heading -->
+      <!-- With motion it lines up with the copy of this heading in SiteHero -->
       <div class="projects-heading">
         <p class="text-xs font-medium text-paper/55">
           Nasze projekty
@@ -317,7 +306,6 @@ onBeforeUnmount(() => {
       </div>
 
       <ol class="mt-24 md:mt-[20svh]">
-        <!-- On screens tall enough, each case is pinned while the camera holds its constellation -->
         <li v-for="item in cases" ref="caseEls" :key="item.name" class="case pt-[45svh] pb-[20svh] md:pt-0 md:pb-24">
           <div class="case-pin md:grid md:grid-cols-12 md:gap-6">
             <div class="case-text md:col-span-6 xl:col-span-5">
@@ -332,7 +320,6 @@ onBeforeUnmount(() => {
                 <UIcon name="i-lucide-arrow-up-right" class="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </a>
 
-              <!-- The problem carries the case: the client's voice at full size -->
               <p class="mt-12 font-heading text-[26px]/[34px] font-medium tracking-[-0.02em] text-balance md:mt-10 md:text-[36px]/[44px]">
                 <span class="sr-only">Problem: </span>{{ item.problem }}
               </p>
@@ -357,14 +344,12 @@ onBeforeUnmount(() => {
         </li>
       </ol>
 
-      <!-- Where tall enough, the last screen pins and closes into the line together with the sky -->
       <div ref="servicesEl" class="services pt-[45svh] md:pt-[10svh]">
         <div class="services-pin md:grid md:grid-cols-12 md:gap-6">
           <div class="case-text md:col-span-6 xl:col-span-5">
             <p class="text-xs font-medium text-paper/55">
               Na zamówienie
             </p>
-            <!-- The heading carries the screen like a case's problem does; the rest is set to be read, not shouted -->
             <h3 class="mt-4 max-w-[18ch] text-[28px]/[36px] font-semibold tracking-[-0.02em] text-balance md:text-[36px]/[44px]">
               Inne problemy, które rozwiązujemy
             </h3>
@@ -462,14 +447,12 @@ onBeforeUnmount(() => {
     translate: 0 calc((min(var(--v, 0), 0.15) - 0.15) * 100svh);
   }
 
-  /* Open sky after the last case, which then closes into a line of light like the aurora did,
-     the line the team's gate opens from. `--close` is set from the section's end in the script. */
+  /* Room for the sky to close after the last case; `--close` is set in the script */
   .projects-content {
     padding-bottom: 170svh;
   }
 
-  /* Phones have no pinned last screen and nothing in that sky, so it starts closing while the last
-     words are still on screen, and they are gone up just as the team's night comes in */
+  /* Phones have no pinned last screen, so the sky starts closing while the last words are still visible */
   @media (max-width: 767px) {
     .projects-content {
       padding-bottom: 100svh;
@@ -486,8 +469,7 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Pinned, the last screen is where the closing starts: it holds for the 80svh the sky takes to close,
-   the section ends with it, and its text is clipped by the same closing as the sky behind */
+/* The pinned last screen holds for the 80svh the sky takes to close, clipped together with it */
 @media (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 720px) {
   .projects-content {
     padding-bottom: 0;

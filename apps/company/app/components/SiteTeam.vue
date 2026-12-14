@@ -1,8 +1,4 @@
 <script setup lang="ts">
-// The team as one scene. A gate of light opens out of the night high above the clouds, the reader
-// falls through them down to the ruins, the ruins stay behind everything that follows, and the people
-// pass in the open sky beside them: the founders, then everyone else as the stones of a wall, the
-// foundations the company stands on. The wall settles onto the ground for the last gate to open over.
 interface SocialLink { label: string, to: string, icon: string }
 interface Person {
   name: string
@@ -24,7 +20,6 @@ const icons = {
   web: 'i-lucide-globe',
 }
 
-// Both founders build hands-on; the bio says who has the final word where
 const founders: Founder[] = [
   {
     name: 'Wiktor Popiołek',
@@ -92,10 +87,8 @@ const tiers: Tier[] = [
     <!-- In-page links land where the gate is already open -->
     <span id="zespol" class="absolute top-[60svh] motion-reduce:top-0" />
 
-    <!-- The scene, pinned behind the whole section -->
     <div class="absolute inset-0" aria-hidden="true">
       <div class="sticky top-0 h-svh overflow-hidden">
-        <!-- The section's own night, which only comes in once the projects' sky has closed into the line -->
         <div class="team-night absolute inset-0 bg-night" />
         <div class="team-open absolute inset-0 bg-paper">
           <SiteSky />
@@ -122,14 +115,9 @@ const tiers: Tier[] = [
         </div>
       </div>
 
-      <!--
-        The people keep to the open sky left of the ruins, each group a block of ashlar lit from the upper
-        left like the print, so they read on a stone face wherever the scene runs behind them
-      -->
       <div ref="wall" class="team-wall pointer-events-auto lg:max-w-[520px] xl:max-w-[560px] 2xl:max-w-[640px] min-[1900px]:max-w-[720px]" :style="{ '--wall': `${wallHeight}px` }">
         <div class="relative grid gap-2">
           <img src="/img/ruins/moss.webp" alt="" width="640" height="96" loading="lazy" class="pointer-events-none absolute -top-8 -left-2 z-10 w-80" aria-hidden="true">
-          <!-- The founders are the cornerstone -->
           <div class="ashlar p-6 pr-10 pb-10 md:p-8 md:pr-12 md:pb-12">
             <p class="relative z-10 text-xs font-medium text-ink/55">
               Founderzy
@@ -161,7 +149,6 @@ const tiers: Tier[] = [
             </ul>
           </div>
 
-          <!-- Then one block per tier, its people a plain list -->
           <div v-for="tier in tiers" :key="tier.name" class="ashlar p-6 pr-10 pb-10 md:p-8 md:pr-12 md:pb-12">
             <h3 class="text-[22px]/[28px] font-semibold tracking-[-0.01em]">
               {{ tier.name }}
@@ -189,13 +176,9 @@ const tiers: Tier[] = [
             </ul>
           </div>
         </div>
-        <!-- The wall stands on what is left of older foundations, half sunk in the grass -->
         <div class="foundation relative z-10 -mt-16 h-[240px]" aria-hidden="true" />
       </div>
-      <!--
-        How long the wall stands on the bottom of the screen: a while on its own, then the last gate
-        opens over the last 40svh
-      -->
+      <!-- Holds the wall in place; the last gate opens over the final 40svh -->
       <div class="h-[100svh] motion-reduce:hidden" />
     </div>
   </section>
@@ -218,8 +201,8 @@ const tiers: Tier[] = [
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The section starts under the projects' last screen, where their sky closes into a line at the
-     middle. Until it is pinned it shows nothing, then its night and its line take over from there. */
+  /* Starts under the projects' last screen, where their sky closes into a line, and stays transparent
+     until pinned */
   .team {
     --here: clamp(0, var(--v, 10) * 50, 1);
 
@@ -237,7 +220,7 @@ const tiers: Tier[] = [
     opacity: calc((1 - var(--open)) * var(--here));
   }
 
-  /* The same gate as everywhere else: slow from the line, fast through the middle, slow into place */
+  /* Same smoothstep easing as SiteGate */
   .team-open {
     --e: calc(var(--open) * var(--open) * (3 - 2 * var(--open)));
 
@@ -257,7 +240,6 @@ const tiers: Tier[] = [
     top: calc(100svh - var(--wall));
   }
 
-  /* The thesis rises once the gate is mostly open */
   .team-thesis {
     --in: clamp(0, (var(--v, 10) - 0.32) / 0.2, 1);
 

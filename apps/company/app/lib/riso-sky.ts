@@ -1,7 +1,5 @@
-// The night sky the projects are charted on, printed live. Each frame the sky is drawn into three ink
-// plates on a 2D canvas (red: aurora, green: paper, blue: ember), and one shader screens every plate
-// into riso dots, each at its own angle and slightly out of register, and lays the inks on the night.
-// Loaded only once the hero has played, so none of this competes with the first seconds.
+// Each frame the sky is drawn into three ink plates on a 2D canvas (red: aurora, green: paper,
+// blue: ember); a shader screens each plate into riso dots at its own angle, slightly out of register.
 
 export interface SkyStar {
   // Degrees from the constellation's centre: x to the right, y up
@@ -49,7 +47,7 @@ const DEG = Math.PI / 180
 // The sky over Kraków, frozen at one sidereal time
 const LAT = 50.06 * DEG
 const LST = 4.6 * 15 * DEG
-// Screen pitch in CSS px; finer than the ruins print, the sky is mostly points and hairlines
+// Screen pitch in CSS px
 const PITCH = 3.6
 const FONT = '"Geist Mono", ui-monospace, monospace'
 
@@ -200,8 +198,8 @@ const plate = {
   ember: (a: number) => `rgba(0,0,255,${a})`,
 }
 
-// Labels are read, not looked at: they are set in plain type on an overlay, never screened, and the
-// print is knocked out under them so no dots run through the letters
+// Labels go on an unscreened overlay, and the print is knocked out under them so no dots run
+// through the letters
 interface Label { text: string, x: number, y: number, color: string, alpha: number }
 const LABEL_FONT = `500 12px ${FONT}`
 const LABEL = { paper: '245 243 236', aurora: '92 240 160' }
@@ -400,7 +398,6 @@ export async function createSky(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
       ctx.beginPath()
       ctx.arc(p[0], p[1], star.r, 0, 2 * Math.PI)
       ctx.fill()
-      // The brightest catch a cross of light
       if (star.r > 2.2) {
         ctx.fillRect(p[0] - star.r * 3, p[1] - 0.5, star.r * 6, 1)
         ctx.fillRect(p[0] - 0.5, p[1] - star.r * 3, 1, star.r * 6)
@@ -436,7 +433,7 @@ export async function createSky(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
     }
     ctx.lineCap = 'butt'
 
-    // The horizon: the line of light the hero closed into, with a low glow above it
+    // Horizon line with a low glow above it
     const horizon: [number, number][] = []
     for (let d = -100; d <= 100; d += 2) {
       const p = project(horizontal((frame.az + d) * DEG, 0))
@@ -541,7 +538,6 @@ export async function createSky(canvas: HTMLCanvasElement, overlay: HTMLCanvasEl
         ctx.lineTo(x, y)
         ctx.lineTo(x, y - sy * arm)
       }
-      // Ticks on the frame's sides, like a finder's scale
       for (const s of [-1, 1]) {
         ctx.moveTo(mx + s * hw, my)
         ctx.lineTo(mx + s * (hw - 8), my)

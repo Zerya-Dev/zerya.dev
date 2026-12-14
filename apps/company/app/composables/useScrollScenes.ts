@@ -1,7 +1,7 @@
-// Scroll positions for the page's pinned scenes, written straight to CSS variables so scrolling never re-renders.
-// `--s` on the root is the page progress (0 → 1). Every `[data-scene]` gets `--p`: 0 when its top reaches
-// the top of the screen, 1 when its bottom reaches the bottom, which is how long its sticky content stays pinned.
-// Long scenes also get `--v`, how many screen heights have been scrolled into them, to time things in screens.
+// Writes scroll progress to CSS variables, so scrolling never re-renders:
+// `--s` on <html>: page progress, 0 → 1.
+// `--p` on each `[data-scene]`: 0 when its top reaches the viewport top, 1 when its bottom reaches the viewport bottom.
+// `--v` on each `[data-scene]`: viewport heights scrolled into it.
 export function useScrollScenes() {
   let frame = 0
   let scenes: HTMLElement[] = []

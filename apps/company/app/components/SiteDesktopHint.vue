@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// The page is built as scenes for a wide screen; on a phone it says so once, after the hero's intro,
-// and stays away for good once closed.
 const ready = useState('hero-ready', () => false)
 const dismissed = useLocalStorage('desktop-hint-dismissed', false, { initOnMounted: true })
 

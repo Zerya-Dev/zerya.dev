@@ -1,22 +1,19 @@
 <script setup lang="ts">
-// The way down to the ruins. The gate opens high above a sea of clouds; the reader falls through it,
-// the clouds stream up past and settle high in the sky, and the land rises to meet the ruins: a gród
-// on a hill, a kurhan, an oak. Once down, a skein of cranes crosses the sky, once each time the
-// reader lands. Printed in the same run as the ruins, so the bitmaps are shown at their baked sizes.
-// Phones get no ruins, so there the land itself is the scene.
+// Bitmaps are shown at their baked sizes, as in SiteRuins. Phones get no ruins, so there the land is
+// the whole scene.
 const DIR = '/img/sky'
 
 interface Cloud {
   name: string
   width: number
   height: number
-  // Where it rests once the reader has landed, and how far below that it starts: near clouds fall past fastest
+  // Resting position; `depth` is how far below it the cloud starts
   left: string
   top: string
   depth: number
-  // Slow drift across the sky
+  // Drift period in seconds
   drift: number
-  // Where it rests on a phone, above the text; the rest are too big for one
+  // Clouds without a phone position are hidden on phones
   phone?: { left: string, top: string }
 }
 
@@ -26,7 +23,7 @@ const clouds: Cloud[] = [
   { name: 'cloud-4', width: 420, height: 190, left: '70%', top: '-8svh', depth: 50, drift: 80, phone: { left: '40%', top: '12svh' } },
 ]
 
-// The skein: each crane's place behind the leader, in px, and its own beat
+// Offsets from the leading crane, in px
 const cranes = [
   { x: 0, y: 0 },
   { x: -84, y: -34 },
@@ -44,7 +41,7 @@ function onSkeinEnd() {
 
 let landed = false
 
-// Screens scrolled into the team section, as useScrollScenes counts them
+// `v` is the same measure as `--v` from useScrollScenes
 function check() {
   const scene = root.value?.closest('[data-scene]')
   if (!scene)
@@ -89,8 +86,8 @@ function cloudStyle(cloud: Cloud, i: number) {
     </div>
 
     <!--
-      The sea of clouds, in front of the ruins until the reader is through it. Its print is opaque from
-      a third of the way down, so the halves sit either side of a screen of plain page.
+      Covers the ruins until scrolled through. Its print is opaque from a third of the way down, so the
+      two halves sit either side of a screen of plain page.
     -->
     <div class="sky-bank absolute inset-x-0 z-10 flex flex-col">
       <div class="sky-bank-edge h-[360px]" />
@@ -106,7 +103,7 @@ function cloudStyle(cloud: Cloud, i: number) {
     320px repeat-x;
 }
 
-/* Phones have no ruins: the land is a quiet accent along the bottom, the gród on its hill in the middle */
+/* Centres the hill fort on phones */
 @media (max-width: 767px) {
   .sky-land {
     background-position-x: calc(50vw - 980px);
@@ -144,8 +141,7 @@ function cloudStyle(cloud: Cloud, i: number) {
   animation: flap 680ms steps(8) infinite;
 }
 
-/* `--v` comes from the team scene around. The fall waits for the gate to show the clouds, then
-   eases in and out, so the reader settles onto the ground as the ruins finish rising. */
+/* `--v` comes from the team scene (useScrollScenes) */
 @media (prefers-reduced-motion: no-preference) {
   .sky-land,
   .sky-cloud,
@@ -163,7 +159,7 @@ function cloudStyle(cloud: Cloud, i: number) {
     animation: drift var(--drift) ease-in-out var(--delay) infinite alternate;
   }
 
-  /* Its tops start just under the line the gate opens from, and it leaves through the top */
+  /* Starts just under the gate's line */
   .sky-bank {
     display: flex;
     top: 40svh;
@@ -175,7 +171,7 @@ function cloudStyle(cloud: Cloud, i: number) {
   }
 }
 
-/* Once the people come in on a phone, where their text spans the screen, the land and sky step back */
+/* Fades behind the team text on narrow screens */
 .sky-land,
 .sky-cloud {
   --back: clamp(0, (var(--v, 0) - 1.05) / 0.3, 1);
@@ -213,7 +209,6 @@ function cloudStyle(cloud: Cloud, i: number) {
   }
 }
 
-/* In from beyond the left edge, a slow climb, and out past the right */
 @keyframes cross {
   from {
     transform: translate(-20vw, 6svh);

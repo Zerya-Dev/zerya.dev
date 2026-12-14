@@ -1,7 +1,5 @@
 <script setup lang="ts">
-// The passage between two sections. In Slavic myth Zorya opens the gates of the sky at dawn:
-// here a line of light opens up into the next section's colour, and the next section's thesis
-// is waiting inside. The gate is pinned while it opens, so the reader always sees it whole.
+// Section transition: pinned while a line of light opens into the next section's colour.
 const { from, to, over, anchor, edge } = defineProps<{
   // Classes of the section behind the gate and of the one it opens onto
   from?: string
@@ -10,18 +8,17 @@ const { from, to, over, anchor, edge } = defineProps<{
   over?: boolean
   // In-page links land where the gate is already open
   anchor?: string
-  // Colour of the line the gate opens from, aurora on dark sections
+  // Colour of the line, aurora by default
   edge?: string
 }>()
 </script>
 
 <template>
-  <!-- Tucked a pixel under the section before it, so a fractional seam never lets the page through -->
+  <!-- -1px overlap, so a fractional seam never shows the page through -->
   <div data-scene class="gate relative -mt-px h-[140svh]" :class="{ 'gate-over': over }" :style="edge && { '--edge': edge }">
     <span v-if="anchor" :id="anchor" class="absolute top-[40svh] motion-reduce:top-0" />
     <!-- The colour sits on the pinned screen, not the gate, so none of it shows past the screen's fractional end -->
     <div class="sticky top-0 h-svh overflow-hidden" :class="from">
-      <!-- Waits above the line while the gate is shut; the opening sweeps it away -->
       <div v-if="$slots.closed" class="absolute inset-x-0 top-0 flex h-1/2 flex-col justify-end pb-12 md:pb-16">
         <div class="mx-auto w-full max-w-[1328px] px-6 md:px-16">
           <slot name="closed" />
@@ -32,12 +29,10 @@ const { from, to, over, anchor, edge } = defineProps<{
         <div class="gate-content relative mx-auto flex min-h-0 w-full max-w-[1328px] flex-1 flex-col justify-center px-6 md:px-16">
           <slot />
         </div>
-        <!-- Whatever closes the page shares the gate's last screen -->
         <div v-if="$slots.after" class="gate-content relative">
           <slot name="after" />
         </div>
       </div>
-      <!-- The edges of the opening, lit like the line the aurora closed into -->
       <span class="gate-edge top-1/2 -translate-y-px" aria-hidden="true" />
       <span class="gate-edge top-1/2" aria-hidden="true" />
     </div>
@@ -61,7 +56,7 @@ const { from, to, over, anchor, edge } = defineProps<{
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Eased open: slow from the line, fast through the middle, slow into place */
+  /* Smoothstep easing */
   .gate-open {
     --e: calc(var(--open) * var(--open) * (3 - 2 * var(--open)));
 
@@ -76,7 +71,6 @@ const { from, to, over, anchor, edge } = defineProps<{
     translate: 0 calc(var(--open) * var(--open) * (3 - 2 * var(--open)) * 50svh);
   }
 
-  /* The thesis rises once the gate is mostly open */
   .gate-content {
     --in: clamp(0, (var(--p, 1) - 0.5) / 0.35, 1);
 

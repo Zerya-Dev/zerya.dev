@@ -1,8 +1,6 @@
 <script setup lang="ts">
-// Replaces the browser scrollbar: the spark from the logo travels down a hairline with page progress (`--s`),
-// and the axis can be clicked or dragged. Phones go without a scrollbar at all.
+// Replaces the native scrollbar (hidden in main.css); driven by `--s` from useScrollScenes.
 const track = useTemplateRef('track')
-// Arrives last, after the hero's intro
 const ready = useState('hero-ready', () => false)
 
 function scrollToPointer(event: PointerEvent) {

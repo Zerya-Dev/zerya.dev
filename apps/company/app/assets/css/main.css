@@ -80,8 +80,7 @@
     mask-size: var(--cell) var(--cell);
   }
 
-  /* A dressed stone lit from the upper left, as in the ruins print: the face is bare page inside a
-     carved line, the shade sides a chamfered band in the print's dot screen */
+  /* Stone block lit from the upper left: dot-screened chamfer on the right and bottom edges */
   .ashlar {
     position: relative;
     background: var(--color-paper);

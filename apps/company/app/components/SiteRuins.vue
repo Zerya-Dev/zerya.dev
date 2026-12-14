@@ -1,7 +1,4 @@
 <script setup lang="ts">
-// The ground the team stands on: the ruins print, its two groups anchored to the bottom corners.
-// Each group is a stack of the print's layers, so the ruins can stay alive behind the text: the ivy
-// sways from where it hangs, the light breathes, a dove now and then flies out of it.
 // Screened bitmaps must not be resampled, so the layers are baked at the sizes shown on wide screens
 // (`-sm`, `-md` and full); only narrow screens scale them.
 const DIR = '/img/ruins/layers'
@@ -9,11 +6,11 @@ const DIR = '/img/ruins/layers'
 interface Layer {
   name: string
   class?: string
-  // Ivy: where the vine is attached, how far it swings and how slowly
+  // Ivy pivot, swing amplitude in degrees and period in seconds
   sway?: { origin: string, amp: number, dur: number }
 }
 
-// Each bigger bake, from largest, with the screens it is shown on
+// Larger bakes, largest first: the first matching <source> wins
 interface Size { suffix: string, media: string }
 
 const groups: { key: 'left' | 'right', width: number, height: number, sizes: Size[], layers: Layer[] }[] = [
@@ -66,7 +63,7 @@ function swayStyle(layer: Layer, i: number) {
     '--origin': layer.sway.origin,
     '--amp': `${layer.sway.amp}deg`,
     '--dur': `${layer.sway.dur}s`,
-    // Out of step with each other, so the vines never swing together
+    // Keeps the vines out of step
     '--delay': `${-i * 1.7}s`,
   }
 }
@@ -75,10 +72,7 @@ function swayStyle(layer: Layer, i: number) {
 <template>
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <div v-for="group in groups" :key="group.key" class="absolute bottom-0" :class="`ruins-${group.key}`" :style="{ aspectRatio: `${group.width} / ${group.height}` }">
-      <!--
-        Plain page between the ruins and the land far behind them, so the two never blend; it only
-        fades out beyond the ruins' outline
-      -->
+      <!-- Keeps the ruins from blending into the land behind them -->
       <span class="ruins-haze absolute" />
       <picture v-for="(layer, i) in group.layers" :key="layer.name">
         <source v-for="size in group.sizes" :key="size.suffix" :media="size.media" :srcset="`${DIR}/${layer.name}${size.suffix}.webp 1x, ${DIR}/${layer.name}${size.suffix}@2x.webp 2x`">
@@ -94,7 +88,6 @@ function swayStyle(layer: Layer, i: number) {
           :style="swayStyle(layer, i)"
         >
       </picture>
-      <!-- Now and then a dove flies out of the light and off the page -->
       <span v-if="group.key === 'right'" class="ruins-dove absolute" />
     </div>
   </div>
@@ -166,9 +159,8 @@ function swayStyle(layer: Layer, i: number) {
   }
 }
 
-/* `--v` comes from the team scene around: the ruins rise from the ground as the reader comes out under the clouds.
-   Then the right group stays for the whole section, while the left one, in the way of the text,
-   holds with the thesis for a moment, then sinks back into the ground before the people come. */
+/* `--v` comes from the team scene (useScrollScenes). The left group sinks away before the team list,
+   which would overlap it. */
 @media (prefers-reduced-motion: no-preference) {
   .ruins-left,
   .ruins-right {
@@ -218,7 +210,7 @@ function swayStyle(layer: Layer, i: number) {
   }
 }
 
-/* Where the text runs over the ruins, they step back behind it */
+/* Fades behind the text where they overlap */
 @media (max-width: 1023px) {
   .ruins-right {
     opacity: calc(1 - 0.75 * clamp(0, (var(--v, 0) - 0.9) / 0.4, 1));
@@ -245,7 +237,6 @@ function swayStyle(layer: Layer, i: number) {
   }
 }
 
-/* The perched dove shifts its weight once in a while */
 @keyframes hop {
   0%,
   90%,
@@ -268,7 +259,6 @@ function swayStyle(layer: Layer, i: number) {
   }
 }
 
-/* Out of the light inside the arch, up past the wall and off the right edge */
 @keyframes fly {
   0% {
     left: 44%;
