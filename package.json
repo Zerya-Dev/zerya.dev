@@ -6,7 +6,7 @@
   "scripts": {
     "build": "vp run -r build",
     "dev": "vp run -r --parallel dev",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings=0",
     "lint:fix": "eslint --fix",
     "prepare": "vp config",
     "preview": "vp run -r --parallel preview",

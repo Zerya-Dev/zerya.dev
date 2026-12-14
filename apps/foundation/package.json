@@ -7,13 +7,24 @@
     "dev": "nuxt dev",
     "preview": "nuxt preview --port 3001",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix ."
   },
   "dependencies": {
+    "@nuxt/image": "catalog:runtime",
+    "@nuxt/ui": "catalog:runtime",
+    "@nuxtjs/seo": "catalog:runtime",
+    "comark": "catalog:runtime",
     "nuxt": "catalog:runtime",
+    "nuxt-schema-org": "catalog:runtime",
+    "tailwindcss": "catalog:toolchain",
+    "vue": "catalog:runtime",
     "vue-router": "catalog:runtime"
   },
   "devDependencies": {
+    "@iconify-json/lucide": "catalog:toolchain",
+    "@iconify-json/simple-icons": "catalog:toolchain",
     "typescript": "catalog:toolchain",
     "vue-tsc": "catalog:toolchain"
   }
