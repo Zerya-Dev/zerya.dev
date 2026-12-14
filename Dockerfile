@@ -19,6 +19,8 @@ COPY --chown=vp:vp packages/base/package.json ./packages/base/
 RUN vp install --frozen-lockfile --ignore-scripts
 
 COPY --chown=vp:vp . .
+# company: baked into the prerendered page, so it has to be known at build time
+ARG NUXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN vp run --filter "@zerya/${APP}" postinstall && vp run --filter "@zerya/${APP}" build
 
 FROM gcr.io/distroless/cc-debian13:nonroot@sha256:e792ab3d241a468a4fd7519ddbbebe66b49b5f365771716ea688ad40b6c6f1c2 AS runtime
