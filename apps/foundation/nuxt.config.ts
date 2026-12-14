@@ -16,11 +16,6 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxtjs/seo',
   ],
-  vite: {
-    server: {
-      allowedHosts: ['localhost', 'local.sanielia.dev'],
-    },
-  },
   css: ['~/assets/css/main.css'],
   icon: {
     clientBundle: {
