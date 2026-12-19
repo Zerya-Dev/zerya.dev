@@ -83,41 +83,43 @@ export default defineNuxtConfig({
   // https://nuxtseo.com/docs/schema-org/getting-started/introduction
   schemaOrg: {
     identity: {
-      type: 'Organization',
-      name: 'Zerya Foundation',
-      alternateName: 'Fundacja Zerya',
-      description: 'Fundacja Zerya jest organizacją non-profit zajmującą się organizacją wydarzeń i inicjatyw edukacyjnych w zakresie IT i technologii w formie rywalizacji i praktyki.',
-      url: 'https://foundation.zerya.dev',
-      logo: 'https://foundation.zerya.dev/img/logo.png',
-
-      email: 'kontakt@foundation.zerya.dev',
-      foundingDate: '2026-07-29',
-      numberOfEmployees: {
-        '@type': 'QuantitativeValue',
-        'minValue': 10,
-        'maxValue': 25,
+      'type': 'Organization',
+      '@type': 'NGO',
+      'name': 'Zerya Foundation',
+      'alternateName': 'Fundacja Zerya',
+      'legalName': 'Fundacja Zerya',
+      'description': 'Fundacja Zerya jest organizacją non-profit zajmującą się organizacją wydarzeń i inicjatyw edukacyjnych w zakresie IT i technologii w formie rywalizacji i praktyki.',
+      'disambiguatingDescription': 'Fundacja Zerya to krakowska organizacja pozarządowa, która organizuje wydarzenia technologiczne, edukacyjne i gamingowe tworzone przez młodych ludzi dla młodych, m.in. Hack4Krak.',
+      'url': 'https://foundation.zerya.dev',
+      'logo': 'https://foundation.zerya.dev/img/logo.png',
+      'email': 'kontakt@foundation.zerya.dev',
+      'foundingDate': '2026-07-29',
+      'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': 'ul. Janusza Meissnera 4/78',
+        'postalCode': '31-457',
+        'addressLocality': 'Kraków',
+        'addressRegion': 'małopolskie',
+        'addressCountry': 'PL',
       },
-
-      legalAddress: {
-        addressCountry: 'PL',
-        addressLocality: 'Kraków',
-        addressRegion: 'Województwo małopolskie',
-        postalCode: '31-457',
-        streetAddress: 'ul. Janusza Meissnera 4/78',
+      'identifier': [
+        { '@type': 'PropertyValue', 'propertyID': 'KRS', 'value': '0001257372' },
+        { '@type': 'PropertyValue', 'propertyID': 'REGON', 'value': '545354397' },
+      ],
+      'taxID': '9452333696',
+      'knowsAbout': ['hackathony', 'CTF', 'cyberbezpieczeństwo', 'programowanie', 'edukacja informatyczna'],
+      'parentOrganization': {
+        '@type': 'Organization',
+        '@id': 'https://zerya.dev/#identity',
+        'name': 'Zerya',
+        'url': 'https://zerya.dev',
       },
-      companyRegistration: {
-        auditDate: '2026-07-29',
-        certificationIdentification: '0001257372',
-        certificationStatus: 'active',
-        datePublished: '2026-07-29',
-        issuedBy: 'SĄD REJONOWY DLA KRAKOWA-ŚRÓDMIEŚCIA W KRAKOWIE, XI WYDZIAŁ GOSPODARCZY KRAJOWEGO REJESTRU SĄDOWEGO',
-      },
-
-      sameAs: [
-        'https://www.linkedin.com/company/zerya-foundation/',
-        'https://www.instagram.com/fundacja.zerya/',
+      'sameAs': [
+        'https://www.linkedin.com/company/zeryafoundation',
+        'https://www.instagram.com/zerya.foundation/',
         'https://www.facebook.com/people/Fundacja-Zerya/61573226541589/',
-        'https://www.tiktok.com/@fundacja.zerya',
+        'https://www.tiktok.com/@zerya.foundation',
+        'https://github.com/Zerya-Foundation',
       ],
     },
   },

@@ -12,7 +12,7 @@ useHead({
 useSchemaOrg([
   defineWebSite({
     name: 'Zerya Foundation',
-    alternateName: ['Fundacja Zerya', 'Zerya'],
+    alternateName: ['Fundacja Zerya'],
     inLanguage: 'pl-PL',
   }),
 ])
