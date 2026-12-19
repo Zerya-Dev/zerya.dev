@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  titleTemplate: title => title ? `${title} | Fundacja Zerya` : 'Fundacja Zerya',
+  titleTemplate: title => title ? `${title} | Zerya Foundation` : 'Zerya Foundation',
   htmlAttrs: {
     lang: 'pl',
   },

@@ -15,14 +15,14 @@ export interface MissionItem {
 }
 
 export const HOME_SEO: Seo = {
-  title: 'Fundacja Zerya',
+  title: 'Zerya Foundation',
   description: 'Organizujemy ambitne wydarzenia edukacyjne, od hackathonów po CTF-y, w których wiedzę zdobywa się przede wszystkim w praktyce.',
-  ogTitle: 'Fundacja Zerya',
+  ogTitle: 'Zerya Foundation',
   ogDescription: 'Praktyka, rywalizacja i społeczność. Poznaj projekty Fundacji Zerya.',
 }
 
 export const HOME_HERO = {
-  title: 'Fundacja Zerya',
+  title: 'Zerya Foundation',
   description: 'Społeczność, która rozwija się razem. Od młodych, dla młodych. Organizujemy wydarzenia edukacyjne, od hackathonów, przez gamejamy po CTF-y.',
   slides: [
     {

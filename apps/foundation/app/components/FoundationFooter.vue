@@ -8,7 +8,7 @@ import { FOOTER, SOCIAL_LINKS } from '~~/content/settings'
     <template #top>
       <UContainer class="flex max-w-7xl gap-16 px-6 pb-14 max-md:flex-col max-md:gap-10 max-md:px-4">
         <div class="min-w-0 flex-1">
-          <NuxtLink to="/" class="inline-flex" aria-label="Fundacja Zerya — strona główna">
+          <NuxtLink to="/" class="inline-flex" aria-label="Zerya Foundation — strona główna">
             <FoundationLogo />
           </NuxtLink>
           <p class="mt-4 max-w-xs text-sm text-slate-300">
@@ -37,7 +37,7 @@ import { FOOTER, SOCIAL_LINKS } from '~~/content/settings'
       <NuxtLink v-for="link in FOOTER.legalLinks" :key="link.to" class="transition-colors hover:text-zerya-400" :to="link.to">
         {{ link.label }}
       </NuxtLink>
-      <p>© {{ new Date().getFullYear() }} Fundacja Zerya</p>
+      <p>© {{ new Date().getFullYear() }} Zerya Foundation</p>
     </div>
   </UFooter>
 </template>

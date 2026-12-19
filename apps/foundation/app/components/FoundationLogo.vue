@@ -7,7 +7,7 @@ const { dark = false } = defineProps<{
 </script>
 
 <template>
-  <span class="inline-flex" aria-label="Fundacja Zerya">
-    <img :src="logoUrl" alt="Fundacja Zerya" class="h-auto w-32 max-md:w-24" :class="{ 'brightness-0': dark }">
+  <span class="inline-flex" aria-label="Zerya Foundation">
+    <img :src="logoUrl" alt="Zerya Foundation" class="h-auto w-32 max-md:w-24" :class="{ 'brightness-0': dark }">
   </span>
 </template>
