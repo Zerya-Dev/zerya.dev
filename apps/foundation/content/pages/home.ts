@@ -69,7 +69,7 @@ export const HOME_MISSION = {
       title: 'Nauka przez praktykę',
       icon: 'i-lucide-laptop',
       description: 'Dajemy uczestnikom platformę do rozwoju przez praktyczne wyzwania, nie tylko teoretyczne prelekcje.',
-      link: { label: 'format Hack4Krak', to: 'https://hack4krak.pl', external: true },
+      link: { label: 'format Hack4Krak', to: '/projekty/hack4krak' },
     },
   ] satisfies MissionItem[],
 }

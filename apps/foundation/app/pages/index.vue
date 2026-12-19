@@ -64,10 +64,7 @@ useSeoMeta({
             {{ item.description }}
           </p>
           <div class="mt-auto flex flex-col items-start gap-2 pt-8">
-            <ULink v-if="item.link.external" raw :to="item.link.to" target="_blank" rel="noopener noreferrer">
-              <span class="text-lg font-bold text-zerya-700">{{ item.link.label }} <UIcon name="i-lucide-arrow-up-right" class="size-4 align-text-bottom" aria-hidden="true" /></span>
-            </ULink>
-            <NuxtLink v-else :to="item.link.to" class="text-lg font-bold text-zerya-700 flex items-center gap-1">
+            <NuxtLink :to="item.link.to" class="text-lg font-bold text-zerya-700 flex items-center gap-1">
               {{ item.link.label }}<UIcon name="i-lucide-arrow-right" class="size-4" aria-hidden="true" />
             </NuxtLink>
           </div>
