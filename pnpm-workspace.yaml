@@ -27,42 +27,42 @@ allowBuilds:
 
 catalogs:
   runtime:
-    '@nuxt/image': 2.1.0
-    '@nuxt/scripts': ^1.3.12
-    '@nuxt/ui': 4.11.3
-    '@nuxtjs/seo': ^5.3.14
+    '@nuxt/image': 2.2.1
+    '@nuxt/scripts': ^1.4.1
+    '@nuxt/ui': 4.13.3
+    '@nuxtjs/seo': ^5.3.16
     '@nuxtjs/turnstile': ^1.1.3
-    '@vueuse/core': 15.0.0
-    '@vueuse/nuxt': 15.0.0
-    comark: ^0.6.2
+    '@vueuse/core': 15.1.0
+    '@vueuse/nuxt': 15.1.0
+    comark: ^0.10.1
     nuxt: 4.6.1
-    nuxt-schema-org: ^6.3.1
-    vue: ^3.5.30
-    vue-router: ^5.0.3
-    zod: ^4.6.6
+    nuxt-schema-org: ^6.4.3
+    vue: ^3.5.48
+    vue-router: ^5.7.5
+    zod: ^4.6.7
   test:
-    '@nuxt/test-utils': 4.3.3
-    '@playwright/test': 1.64.0
-    '@vue/test-utils': 2.4.11
+    '@nuxt/test-utils': 4.5.0
+    '@playwright/test': 1.66.1
+    '@vue/test-utils': 2.6.0
     h3: ^1.15.11
-    happy-dom: ^21.0.1
-    playwright-core: 1.64.0
+    happy-dom: ^21.0.4
+    playwright-core: 1.66.1
     # Must match the Vitest bundled by `vite-plus`. `@nuxt/test-utils` needs the upstream package.
-    vitest: 5.0.3
+    vitest: 5.1.2
     vitest-fail-on-console: ^0.10.1
   # Build, lint, and type-check the source code.
   toolchain:
     '@compodium/nuxt': 0.1.0-beta.14
-    '@iconify-json/lucide': ^1.2.98
-    '@iconify-json/simple-icons': ^1.2.74
+    '@iconify-json/lucide': ^1.2.168
+    '@iconify-json/simple-icons': ^1.2.107
     '@nustackjs/lint': 0.5.0
-    '@nuxt/devtools': ^3.2.3
-    '@takumi-rs/core': ^2.14.0
-    eslint: ^10.8.0
-    tailwindcss: ^4.3.2
+    '@nuxt/devtools': ^3.4.4
+    '@takumi-rs/core': ^2.23.2
+    eslint: ^10.17.0
+    tailwindcss: ^4.3.5
     # `vue-tsc` needs the JavaScript TypeScript API, which TypeScript 7 does not ship yet.
     typescript: ^6.0.3
     # Keep Vite Plus and its core on the same version.
-    vite: npm:@voidzero-dev/vite-plus-core@1.1.0
-    vite-plus: 1.1.0
-    vue-tsc: ^3.3.13
+    vite: npm:@voidzero-dev/vite-plus-core@1.6.0
+    vite-plus: 1.11.0
+    vue-tsc: ^3.4.3
