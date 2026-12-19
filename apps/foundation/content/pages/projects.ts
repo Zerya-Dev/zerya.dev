@@ -2,7 +2,7 @@ import type { Cta, Hero, Section, Seo } from '../types'
 
 export const PROJECTS_SEO: Seo = {
   title: 'Projekty',
-  description: 'Proejekty Fundacji Zerya: opisy, wyniki, partnerzy i idee.',
+  description: 'Projekty Fundacji Zerya: opisy, wyniki, partnerzy i idee.',
 }
 
 export const PROJECTS_HERO: Hero = {

@@ -58,9 +58,10 @@ export default defineNuxtConfig({
     port: 3001,
   },
   routeRules: {
-    '/statut': { redirect: '/dokumenty#statut' },
-    '/standardy-ochrony-maloletnich': { redirect: '/dokumenty#standardy-ochrony-maloletnich' },
-    '/polityka-prywatnosci': { redirect: '/dokumenty#polityka-prywatnosci' },
+    '/statut': { redirect: { to: '/dokumenty#statut', statusCode: 301 } },
+    '/standardy-ochrony-maloletnich': { redirect: { to: '/dokumenty#standardy-ochrony-maloletnich', statusCode: 301 } },
+    '/polityka-prywatnosci': { redirect: { to: '/dokumenty#polityka-prywatnosci', statusCode: 301 } },
+    '/aktualnosci': { redirect: { to: '/projekty', statusCode: 301 } },
   },
   nitro: {
     externals: {

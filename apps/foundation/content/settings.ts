@@ -13,10 +13,10 @@ export const FEATURED_LINK: Link = {
 }
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/zerya-foundation/', icon: 'i-simple-icons-linkedin' },
-  { label: 'Instagram', href: 'https://www.instagram.com/fundacja.zerya/', icon: 'i-simple-icons-instagram' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/zeryafoundation', icon: 'i-simple-icons-linkedin' },
+  { label: 'Instagram', href: 'https://www.instagram.com/zerya.foundation/', icon: 'i-simple-icons-instagram' },
   { label: 'Facebook', href: 'https://www.facebook.com/people/Fundacja-Zerya/61573226541589/', icon: 'i-simple-icons-facebook' },
-  { label: 'Tiktok', href: 'https://www.tiktok.com/@fundacja.zerya', icon: 'i-simple-icons-tiktok' },
+  { label: 'Tiktok', href: 'https://www.tiktok.com/@zerya.foundation', icon: 'i-simple-icons-tiktok' },
   { label: 'Discord', href: 'https://discord.gg/ASPqckzEd8', icon: 'i-simple-icons-discord' },
 ]
 
