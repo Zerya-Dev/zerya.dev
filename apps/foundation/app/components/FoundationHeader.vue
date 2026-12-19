@@ -24,7 +24,7 @@ const navigationUi = {
 
 <template>
   <UHeader
-    title="Fundacja Zerya — strona główna"
+    title="Zerya Foundation — strona główna"
     class="h-24 border-space/10 bg-white/93 backdrop-blur-2xl max-md:h-22"
     :ui="{
       container: 'max-w-7xl gap-6 px-6 max-md:px-4',
