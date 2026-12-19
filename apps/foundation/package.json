@@ -17,7 +17,6 @@
     "@nuxtjs/seo": "catalog:runtime",
     "comark": "catalog:runtime",
     "nuxt": "catalog:runtime",
-    "nuxt-schema-org": "catalog:runtime",
     "tailwindcss": "catalog:toolchain",
     "vue": "catalog:runtime",
     "vue-router": "catalog:runtime"

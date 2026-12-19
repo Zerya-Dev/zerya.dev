@@ -1,5 +1,4 @@
 import { readdirSync } from 'node:fs'
-import { defineOrganization } from 'nuxt-schema-org/schema'
 
 const contentRoutes = [
   ['projects', 'projekty'],
@@ -78,9 +77,13 @@ export default defineNuxtConfig({
       ],
     },
   },
+  sitemap: {
+    zeroRuntime: true,
+  },
   // https://nuxtseo.com/docs/schema-org/getting-started/introduction
   schemaOrg: {
-    identity: defineOrganization({
+    identity: {
+      type: 'Organization',
       name: 'Zerya Foundation',
       alternateName: 'Fundacja Zerya',
       description: 'Fundacja Zerya jest organizacją non-profit zajmującą się organizacją wydarzeń i inicjatyw edukacyjnych w zakresie IT i technologii w formie rywalizacji i praktyki.',
@@ -116,7 +119,7 @@ export default defineNuxtConfig({
         'https://www.facebook.com/people/Fundacja-Zerya/61573226541589/',
         'https://www.tiktok.com/@fundacja.zerya',
       ],
-    }),
+    },
   },
   app: {
     head: {
