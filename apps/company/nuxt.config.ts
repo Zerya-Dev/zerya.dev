@@ -104,6 +104,12 @@ export default defineNuxtConfig({
         { '@type': 'Person', 'name': 'Norbert Szeremet', 'alternateName': 'Norbiros' },
       ],
       sameAs: Object.values(SOCIAL_LINKS),
+      subOrganization: {
+        '@type': 'NGO',
+        '@id': 'https://foundation.zerya.dev/#identity',
+        'name': 'Zerya Foundation',
+        'url': 'https://foundation.zerya.dev',
+      },
     },
   },
 })
