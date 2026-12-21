@@ -43,7 +43,7 @@ catalogs:
     '@nuxt/test-utils': 4.5.0
     '@playwright/test': 1.66.1
     '@vue/test-utils': 2.6.0
-    h3: ^1.15.11
+    h3: ^2.1.2
     happy-dom: ^21.0.4
     playwright-core: 1.66.1
     # Must match the Vitest bundled by `vite-plus`. `@nuxt/test-utils` needs the upstream package.
